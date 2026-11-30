@@ -10,7 +10,7 @@ let package = Package(
             targets: ["LocalNotificationsPlugin"])
     ],
     dependencies: [
-        .package(url: "https://github.com/ionic-team/capacitor", from: "9.0.0-alpha.8")
+        .package(url: "https://github.com/ionic-team/capacitor.git", from: "9.0.0")
     ],
     targets: [
         .target(
