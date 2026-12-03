@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: ionic-team/capacitor-actions/lint-plugin@v1.0.0
         with:
-          working-directory: ./packages/capacitor-plugin
+          working-directory: .
           gh-token: ${{ github.token }}
 
   build:
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: ionic-team/capacitor-actions/build-plugin@v1.0.0
         with:
-          working-directory: ./packages/capacitor-plugin
+          working-directory: .
           gh-token: ${{ github.token }}
 
   release-please:
@@ -38,7 +38,7 @@ jobs:
         id: setup
         uses: ionic-team/capacitor-actions/setup-tools@v1.0.0
         with:
-          working-directory: ./packages/capacitor-plugin
+          working-directory: .
           gh-token: ${{ github.token }}
       - name: Run release-please
         id: release
