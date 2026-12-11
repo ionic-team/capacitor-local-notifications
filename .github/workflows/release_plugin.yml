@@ -2,6 +2,8 @@ name: "Release Plugin"
 
 on:
   workflow_dispatch:
+  release:
+    types: published
 
 permissions:
     contents: write
@@ -11,48 +13,30 @@ permissions:
 
 jobs:
   lint:
-    uses: ionic-team/capacitor-actions/.github/workflows/reusable_lint.yml@1541ef6230d16e6def55e51e04ec7b5c4bff87e4
-    with:  
-      working-directory: .
-
-  build:
-    uses: ionic-team/capacitor-actions/.github/workflows/reusable_build.yml@1541ef6230d16e6def55e51e04ec7b5c4bff87e4
-    with:
-      working-directory: .
-
-  release:
-    needs: ['lint','build']
-    runs-on: 'ubuntu-latest'
+    runs-on: "ubuntu-latest"
     timeout-minutes: 30
     steps:
-      - name: 'Setup Environment'
-        id: setup
-        uses: ionic-team/capacitor-actions/setup-tools@0593e5113cff6305d18e218c9d6768fd010406b4
+      - uses: ionic-team/capacitor-actions/lint-plugin@v1.0.0
         with:
           working-directory: .
           gh-token: ${{ github.token }}
-      - name: Release
-        working-directory: .
-        env:
-          GITHUB_TOKEN: ${{ secrets.CAP_GH_RELEASE_TOKEN }}
-          GH_TOKEN: ${{ secrets.CAP_GH_RELEASE_TOKEN }}
-        run: npm publish --tag next --provenance
-    
-  publish-android:
-    needs: ['release']
-    uses: ./.github/workflows/publish_android_maven_central.yml
-    secrets:
-      ANDROID_CENTRAL_USERNAME: ${{ secrets.ANDROID_CENTRAL_USERNAME }}
-      ANDROID_CENTRAL_PASSWORD: ${{ secrets.ANDROID_CENTRAL_PASSWORD }}
-      ANDROID_SIGNING_KEY_ID: ${{ secrets.ANDROID_SIGNING_KEY_ID }}
-      ANDROID_SIGNING_KEY: ${{ secrets.ANDROID_SIGNING_KEY }}
-      ANDROID_SIGNING_PASSWORD: ${{ secrets.ANDROID_SIGNING_PASSWORD }}
-      ANDROID_SONATYPE_STAGING_PROFILE_ID: ${{ secrets.ANDROID_SONATYPE_STAGING_PROFILE_ID }}
-      CAP_GH_RELEASE_TOKEN: ${{ secrets.CAP_GH_RELEASE_TOKEN }}
 
-  publish-ios:
-    needs: ['release']
-    uses: ./.github/workflows/publish_ios_cocoapods_trunk.yml
-    secrets:
-      COCOAPODS_TRUNK_TOKEN: ${{ secrets.COCOAPODS_TRUNK_TOKEN }}
-      CAP_GH_RELEASE_TOKEN: ${{ secrets.CAP_GH_RELEASE_TOKEN }}
+  build:
+    runs-on: "ubuntu-latest"
+    timeout-minutes: 30
+    steps:
+      - uses: ionic-team/capacitor-actions/build-plugin@v1.0.0
+        with:
+          working-directory: .
+          gh-token: ${{ github.token }}
+
+  publish:
+    needs: [ 'lint', 'build']
+    runs-on: 'ubuntu-latest'
+    timeout-minutes: 30
+    steps:
+      - uses: ionic-team/capacitor-actions/publish-plugin-npm@v1.0.0
+        with:
+          working-directory: .
+          gh-token: ${{ github.token }}
+          npm-tag: ${{ github.ref_name == 'next' && 'next' || 'latest' }}
