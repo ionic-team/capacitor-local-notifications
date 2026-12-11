@@ -5,7 +5,7 @@
   "prerelease": true,
   "packages": {
     ".": {
-      "package-name": "@capacitor/file-viewer",
+      "package-name": "@capacitor/local-notifications",
       "changelog-path": "CHANGELOG.md",
       "include-component-in-tag": false,
       "bump-minor-pre-major": true,
