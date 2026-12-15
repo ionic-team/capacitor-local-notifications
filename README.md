@@ -89,6 +89,8 @@ export default config;
 
 If the device has entered [Doze](https://developer.android.com/training/monitoring-device-state/doze-standby) mode, your application may have restricted capabilities. If you need your notification to fire even during Doze, schedule your notification by using `allowWhileIdle: true`. Make use of `allowWhileIdle` judiciously, as these notifications [can only fire once per 9 minutes, per app.](https://developer.android.com/training/monitoring-device-state/doze-standby#assessing_your_app)
 
+On Android, scheduled notifications use wake-up alarms, so they are delivered on time while the device is asleep with the screen off. `allowWhileIdle` only controls whether a notification can also fire during Doze; without it, a notification can still be deferred until a Doze maintenance window.
+
 ## Errors
 
 Starting on version 8.3.0, the plugin returns structured errors on Android and iOS. Each error has a `code` (e.g. `OS-PLUG-LNOT-0001`) and a `message` with a human-readable description. Codes 0001, 0002, 0005, 0006, 0011 and 0012 mean the same thing on both platforms; every other code is platform-specific.
