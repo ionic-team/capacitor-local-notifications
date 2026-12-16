@@ -1019,6 +1019,9 @@ export interface Schedule {
    *
    * Only available for iOS and Android.
    *
+   * On Android, repeating notifications are best-effort in [Doze](https://developer.android.com/training/monitoring-device-state/doze-standby):
+   * `allowWhileIdle` does not apply to them, so they can be deferred until a maintenance window.
+   *
    * @since 1.0.0
    */
   repeats?: boolean;
@@ -1050,6 +1053,9 @@ export interface Schedule {
 
   /**
    * Schedule a notification on a particular interval.
+   *
+   * On Android, repeating notifications are best-effort in [Doze](https://developer.android.com/training/monitoring-device-state/doze-standby):
+   * `allowWhileIdle` does not apply to them, so they can be deferred until a maintenance window.
    *
    * @since 1.0.0
    */
