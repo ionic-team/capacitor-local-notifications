@@ -1026,6 +1026,10 @@ export interface Schedule {
   /**
    * Allow this notification to fire while in [Doze](https://developer.android.com/training/monitoring-device-state/doze-standby)
    *
+   * On Android, scheduled notifications always use wake-up alarms, so they are delivered on time while the device is asleep.
+   * This option only controls whether a notification can also fire during Doze. Without it, a notification can be deferred
+   * until a Doze maintenance window.
+   *
    * Note that these notifications can only fire [once per 9 minutes, per app](https://developer.android.com/training/monitoring-device-state/doze-standby#assessing_your_app).
    *
    * @since 1.0.0
