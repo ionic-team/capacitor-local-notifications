@@ -1019,12 +1019,19 @@ export interface Schedule {
    *
    * Only available for iOS and Android.
    *
+   * On Android, repeating notifications are best-effort in [Doze](https://developer.android.com/training/monitoring-device-state/doze-standby):
+   * `allowWhileIdle` does not apply to them, so they can be deferred until a maintenance window.
+   *
    * @since 1.0.0
    */
   repeats?: boolean;
 
   /**
    * Allow this notification to fire while in [Doze](https://developer.android.com/training/monitoring-device-state/doze-standby)
+   *
+   * On Android, scheduled notifications always use wake-up alarms, so they are delivered on time while the device is asleep.
+   * This option only controls whether a notification can also fire during Doze. Without it, a notification can be deferred
+   * until a Doze maintenance window.
    *
    * Note that these notifications can only fire [once per 9 minutes, per app](https://developer.android.com/training/monitoring-device-state/doze-standby#assessing_your_app).
    *
@@ -1046,6 +1053,9 @@ export interface Schedule {
 
   /**
    * Schedule a notification on a particular interval.
+   *
+   * On Android, repeating notifications are best-effort in [Doze](https://developer.android.com/training/monitoring-device-state/doze-standby):
+   * `allowWhileIdle` does not apply to them, so they can be deferred until a maintenance window.
    *
    * @since 1.0.0
    */

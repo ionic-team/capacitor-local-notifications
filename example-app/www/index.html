@@ -12,6 +12,9 @@
     <button onclick="run('schedule',{notifications:[{id:8,title:'Exact non-mandatory',body:'isExactNotification:true, isExactMandatory:false',schedule:{at:new Date(Date.now()+10000)},isExactNotification:true,isExactMandatory:false}]})">schedule() isExactNotification:true, isExactMandatory:false (+10s)</button>
     <button onclick="run('schedule',{notifications:[{id:5,title:'Mandatory',body:'isExactMandatory:true (revoke Alarms &amp; reminders first to see it reject)',schedule:{at:new Date(Date.now()+10000)},isExactMandatory:true}]})">schedule() isExactMandatory:true (+10s)</button>
     <button onclick="run('schedule',{notifications:[{id:6,title:'Mandatory (batch A)',body:'isExactMandatory:true',schedule:{at:new Date(Date.now()+10000)},isExactMandatory:true},{id:7,title:'Non-mandatory (batch B)',body:'default flags',schedule:{at:new Date(Date.now()+10000)}}]})">schedule() batch: id6 mandatory + id7 default (+10s)</button>
+    <label style="display:block;margin:.8rem 0"><input type="checkbox" id="idle" /> allowWhileIdle (used by the two buttons below)</label>
+    <button onclick="run('schedule',{notifications:[{id:9,title:'Wake-up alarm',body:'allowWhileIdle: '+idle(),schedule:{at:new Date(Date.now()+300000),allowWhileIdle:idle()}}]})">schedule() at +5 min, allowWhileIdle from checkbox</button>
+    <button onclick="run('schedule',{notifications:[{id:10,title:'On schedule',body:'allowWhileIdle: '+idle(),schedule:{on:nextMinutes(2),allowWhileIdle:idle()}}]})">schedule() on (+2 min), allowWhileIdle from checkbox</button>
     <button onclick="run('getAll',{})">getAll()</button>
     <button onclick="run('getByIds',{ids:[1]})">getByIds()</button>
     <button onclick="run('cancelAll')">cancelAll()</button>
@@ -20,6 +23,8 @@
     <pre id="out">Registering listeners…</pre>
     <script>
       function show(l,d){document.getElementById('out').textContent=l+'\n'+JSON.stringify(d,null,2);}
+      function idle(){return document.getElementById('idle').checked;}
+      function nextMinutes(m){var t=new Date(Date.now()+m*60000);return {hour:t.getHours(),minute:t.getMinutes()};}
       function plugin(){return window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;}
       async function run(m,opts){
         document.getElementById('out').textContent=m+'() …';
