@@ -1,3 +1,33 @@
+## [9.0.1](https://github.com/ionic-team/capacitor-local-notifications/compare/v9.0.0...v9.0.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **android:** deliver scheduled notifications while the device is asleep ([#33](https://github.com/ionic-team/capacitor-local-notifications/issues/33)) ([71234a0](https://github.com/ionic-team/capacitor-local-notifications/commit/71234a0699bb1f3007c8ca99caa41d9a4aa4a739))
+
+# [9.0.0](https://github.com/ionic-team/capacitor-local-notifications/compare/v8.3.1...v9.0.0) (2026-11-30)
+
+
+### Bug Fixes
+
+* **android:** avoid implicit parent project property lookup deprecated in Gradle 9 ([#24](https://github.com/ionic-team/capacitor-local-notifications/issues/24))
+* native android publishing compatibility with Gradle 9 / AGP 9 ([#19](https://github.com/ionic-team/capacitor-local-notifications/issues/19))
+* remove "prepare" script for NPM 12 ([#16](https://github.com/ionic-team/capacitor-local-notifications/issues/16))
+
+
+### Features
+
+* update the plugin to Capacitor 9 ([#14](https://github.com/ionic-team/capacitor-local-notifications/issues/14), [#27](https://github.com/ionic-team/capacitor-local-notifications/issues/27))
+* upgrade Android Gradle Plugin to 9.4.1 and Gradle to 9.8.2 ([#18](https://github.com/ionic-team/capacitor-local-notifications/issues/18))
+
+
+### BREAKING CHANGES
+
+* Requires Capacitor 9 (`@capacitor/core` `>=9.0.0`).
+* Android: minimum SDK version is now 26 (was 24).
+* iOS: minimum deployment target is now 16.0.
+* iOS: removed the deprecated `summaryArgument` property.
+
 ## [8.3.1](https://github.com/ionic-team/capacitor-local-notifications/compare/v8.3.0...v8.3.1) (2026-08-19)
 
 
