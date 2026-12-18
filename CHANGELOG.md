@@ -1,3 +1,10 @@
+## [8.3.2](https://github.com/ionic-team/capacitor-local-notifications/compare/v8.3.1...v8.3.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **android:** deliver scheduled notifications while the device is asleep ([#33](https://github.com/ionic-team/capacitor-local-notifications/issues/33)) ([#34](https://github.com/ionic-team/capacitor-local-notifications/issues/34)) ([e57663b](https://github.com/ionic-team/capacitor-local-notifications/commit/e57663bae12dd36e506e1f8a8eed647faf8f8491))
+
 ## [8.3.1](https://github.com/ionic-team/capacitor-local-notifications/compare/v8.3.0...v8.3.1) (2026-08-19)
 
 
