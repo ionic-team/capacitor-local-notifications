@@ -2,6 +2,7 @@ package com.capacitorjs.plugins.localnotifications
 
 import java.util.Calendar
 import java.util.Date
+import java.util.TimeZone
 
 /**
  * Holds logic for "on" triggers (matching a specific set of date components).
@@ -16,11 +17,14 @@ class DateMatch {
     var minute: Int? = null
     var second: Int? = null
 
+    // Time zone the components are in; the device's current zone when null.
+    var timeZone: String? = null
+
     // One of the Calendar constants; -1 until the finest supplied unit is known.
     var unit: Int = -1
 
     private fun buildCalendar(date: Date): Calendar {
-        val cal = Calendar.getInstance()
+        val cal = timeZone?.let { Calendar.getInstance(TimeZone.getTimeZone(it)) } ?: Calendar.getInstance()
         cal.time = date
         cal.set(Calendar.MILLISECOND, 0)
         return cal
@@ -63,7 +67,7 @@ class DateMatch {
     }
 
     fun toMatchString(): String =
-        listOf(year, month, day, weekday, hour, minute, second, unit)
+        listOf(year, month, day, weekday, hour, minute, second, unit, timeZone)
             .joinToString(separator) { it?.toString() ?: "*" }
 
     companion object {
@@ -81,7 +85,7 @@ class DateMatch {
                 date.minute = valueFromCronElement(split[5])
                 date.unit = valueFromCronElement(split[6]) ?: -1
             }
-            if (split.size == 8) {
+            if (split.size == 8 || split.size == 9) {
                 date.year = valueFromCronElement(split[0])
                 date.month = valueFromCronElement(split[1])
                 date.day = valueFromCronElement(split[2])
@@ -90,9 +94,12 @@ class DateMatch {
                 date.minute = valueFromCronElement(split[5])
                 date.second = valueFromCronElement(split[6])
                 date.unit = valueFromCronElement(split[7]) ?: -1
+                date.timeZone = split.getOrNull(8)?.takeIf { it != "*" }
             }
             return date
         }
+
+        fun isValidTimeZone(id: String): Boolean = TimeZone.getAvailableIDs().contains(id)
 
         private fun valueFromCronElement(token: String): Int? =
             try {

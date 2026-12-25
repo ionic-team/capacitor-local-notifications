@@ -95,7 +95,7 @@ Repeating schedules (`every`, and `at` with `repeats`) are best-effort in Doze. 
 
 ## Errors
 
-Starting on version 8.3.0, the plugin returns structured errors on Android and iOS. Each error has a `code` (e.g. `OS-PLUG-LNOT-0001`) and a `message` with a human-readable description. Codes 0001, 0002, 0005, 0006, 0011 and 0012 mean the same thing on both platforms; every other code is platform-specific.
+Starting on version 8.3.0, the plugin returns structured errors on Android and iOS. Each error has a `code` (e.g. `OS-PLUG-LNOT-0001`) and a `message` with a human-readable description. Codes 0001, 0002, 0005, 0006, 0011, 0012 and 0019 mean the same thing on both platforms; every other code is platform-specific.
 
 | Error code | Platform(s) | Description |
 |---|---|---|
@@ -117,6 +117,7 @@ Starting on version 8.3.0, the plugin returns structured errors on Android and i
 | OS-PLUG-LNOT-0016 | Android | Channel is missing a name. |
 | OS-PLUG-LNOT-0017 | Android | Unable to schedule an exact alarm due to lack of permissions. Scheduled as an inexact alarm instead. |
 | OS-PLUG-LNOT-0018 | Android | Unable to schedule an exact alarm due to lack of permissions. |
+| OS-PLUG-LNOT-0019 | Android, iOS | Invalid time zone provided. Must be an IANA name (e.g. America/New_York). |
 
 ## API
 
@@ -706,15 +707,16 @@ Enables basic storage and retrieval of dates and times.
 
 #### ScheduleOn
 
-| Prop          | Type                                        |
-| ------------- | ------------------------------------------- |
-| **`year`**    | <code>number</code>                         |
-| **`month`**   | <code>number</code>                         |
-| **`day`**     | <code>number</code>                         |
-| **`weekday`** | <code><a href="#weekday">Weekday</a></code> |
-| **`hour`**    | <code>number</code>                         |
-| **`minute`**  | <code>number</code>                         |
-| **`second`**  | <code>number</code>                         |
+| Prop           | Type                                        | Description                                                                                                                                                                                                                                                          | Since |
+| -------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| **`year`**     | <code>number</code>                         |                                                                                                                                                                                                                                                                      |       |
+| **`month`**    | <code>number</code>                         |                                                                                                                                                                                                                                                                      |       |
+| **`day`**      | <code>number</code>                         |                                                                                                                                                                                                                                                                      |       |
+| **`weekday`**  | <code><a href="#weekday">Weekday</a></code> |                                                                                                                                                                                                                                                                      |       |
+| **`hour`**     | <code>number</code>                         |                                                                                                                                                                                                                                                                      |       |
+| **`minute`**   | <code>number</code>                         |                                                                                                                                                                                                                                                                      |       |
+| **`second`**   | <code>number</code>                         |                                                                                                                                                                                                                                                                      |       |
+| **`timeZone`** | <code>string</code>                         | The time zone the other values are in, as an IANA name (e.g. `America/New_York`). Set it to keep the notification on that zone's clock when the device moves to another one. By default, the device's current time zone is used. Only available for iOS and Android. | 9.1.0 |
 
 
 #### Attachment

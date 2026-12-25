@@ -140,7 +140,13 @@ class LocalNotification {
                 }
 
                 try {
-                    resultLocalNotifications.add(buildNotificationFromJSObject(notification))
+                    val localNotification = buildNotificationFromJSObject(notification)
+                    val timeZone = localNotification.schedule?.on?.timeZone
+                    if (timeZone != null && !DateMatch.isValidTimeZone(timeZone)) {
+                        LocalNotificationsError.INVALID_TIME_ZONE.reject(call)
+                        return null
+                    }
+                    resultLocalNotifications.add(localNotification)
                 } catch (e: ParseException) {
                     LocalNotificationsError.INVALID_DATE_FORMAT.reject(call, e)
                     return null

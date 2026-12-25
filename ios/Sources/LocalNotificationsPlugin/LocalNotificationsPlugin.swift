@@ -37,6 +37,7 @@ enum LocalNotificationsError: Error {
     case missingIds
     case scheduleFailed
     case permissionRequestFailed
+    case invalidTimeZone
 
     var code: String {
         switch self {
@@ -50,6 +51,7 @@ enum LocalNotificationsError: Error {
         case .missingIds: return "OS-PLUG-LNOT-0012"
         case .scheduleFailed: return "OS-PLUG-LNOT-0010"
         case .permissionRequestFailed: return "OS-PLUG-LNOT-0013"
+        case .invalidTimeZone: return "OS-PLUG-LNOT-0019"
         }
     }
 
@@ -65,6 +67,7 @@ enum LocalNotificationsError: Error {
         case .missingIds: return "Must provide an ids array."
         case .scheduleFailed: return "Unable to schedule the notification."
         case .permissionRequestFailed: return "Unable to request notification permission."
+        case .invalidTimeZone: return "Invalid time zone provided. Must be an IANA name (e.g. America/New_York)."
         }
     }
 }
@@ -545,7 +548,7 @@ public class LocalNotificationsPlugin: CAPPlugin, CAPBridgedPlugin {
         // If this notification should repeat every count of day/month/week/etc. or on a certain
         // matching set of date components
         if let on = on {
-            let dateComponents = getDateComponents(on)
+            let dateComponents = try getDateComponents(on)
             return UNCalendarNotificationTrigger(dateMatching: dateComponents, repeats: true)
         }
 
@@ -567,7 +570,7 @@ public class LocalNotificationsPlugin: CAPPlugin, CAPBridgedPlugin {
      * Given our schedule format, return a DateComponents object
      * that only contains the components passed in.
      */
-    func getDateComponents(_ at: JSObject) -> DateComponents {
+    func getDateComponents(_ at: JSObject) throws -> DateComponents {
         // var dateInfo = Calendar.current.dateComponents(in: TimeZone.current, from: Date())
         // dateInfo.calendar = Calendar.current
         var dateInfo = DateComponents()
@@ -592,6 +595,12 @@ public class LocalNotificationsPlugin: CAPPlugin, CAPBridgedPlugin {
         }
         if let weekday = at["weekday"] as? Int {
             dateInfo.weekday = weekday
+        }
+        if let value = at["timeZone"], !(value is NSNull) {
+            guard let identifier = value as? String, let timeZone = TimeZone(identifier: identifier) else {
+                throw LocalNotificationsError.invalidTimeZone
+            }
+            dateInfo.timeZone = timeZone
         }
         return dateInfo
     }

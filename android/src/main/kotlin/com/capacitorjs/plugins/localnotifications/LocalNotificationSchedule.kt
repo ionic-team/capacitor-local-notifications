@@ -42,6 +42,7 @@ class LocalNotificationSchedule {
             match.hour = onJson.getInteger("hour")
             match.minute = onJson.getInteger("minute")
             match.second = onJson.getInteger("second")
+            match.timeZone = onJson.getString("timeZone")
             on = match
         }
 

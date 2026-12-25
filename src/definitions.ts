@@ -1078,6 +1078,17 @@ export interface ScheduleOn {
   hour?: number;
   minute?: number;
   second?: number;
+  /**
+   * The time zone the other values are in, as an IANA name (e.g. `America/New_York`).
+   *
+   * Set it to keep the notification on that zone's clock when the device moves to another one.
+   * By default, the device's current time zone is used.
+   *
+   * Only available for iOS and Android.
+   *
+   * @since 9.1.0
+   */
+  timeZone?: string;
 }
 
 export type ScheduleEvery = 'year' | 'month' | 'two-weeks' | 'week' | 'day' | 'hour' | 'minute' | 'second';
