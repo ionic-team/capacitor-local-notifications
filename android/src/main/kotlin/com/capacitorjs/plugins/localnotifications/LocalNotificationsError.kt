@@ -27,7 +27,8 @@ enum class LocalNotificationsError(val code: String, val message: String) {
     EXACT_ALARM_PERMISSION_REQUIRED(
         "OS-PLUG-LNOT-0018",
         "Unable to schedule an exact alarm due to lack of permissions."
-    );
+    ),
+    INVALID_TIME_ZONE("OS-PLUG-LNOT-0019", "Invalid time zone provided. Must be an IANA name (e.g. America/New_York).");
 
     fun reject(call: PluginCall) {
         call.reject(message, code)
